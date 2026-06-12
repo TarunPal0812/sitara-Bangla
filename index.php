@@ -7,23 +7,24 @@
   <title>সিতারা বাংলা | Cinematic Production Studio</title>
 
   <!-- Preconnect to Google Fonts & CDNs -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="css/vendor/fonts.css">
+  
+  
  
 
   <!-- Google Fonts: Cinematic Elegance -->
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/vendor/fonts.css">
 
   <!-- Tailwind CSS + Font Awesome 6 -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/vendor/tailwindcss.js"></script>
   <!-- <link rel="stylesheet" href="css/tailwind.css"> -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="css/vendor/all.min.css">
 
   <!-- jQuery -->
-  <script src="https://code.jquery.com/jquery-3.7.0.min.js" integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g=" crossorigin="anonymous"></script>
+  <script src="js/vendor/jquery.min.js"></script>
 
   <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/featured-productions.css">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="bg-black text-white overflow-x-hidden">
@@ -40,7 +41,7 @@
   <div id="cursor-glow" class="hidden lg:block fixed w-[400px] h-[400px] rounded-full bg-[#d60000] opacity-10 blur-[100px] pointer-events-none z-[999] transition-transform duration-0 ease-out"></div>
 
   <!-- ========== NAVBAR PLACEHOLDER (top) ========== -->
-  <div id="navbar-placeholder"></div>
+  <?php include "navbar.php"; ?>
 
   <!-- ========== MAIN PAGE CONTENT (unchanged – everything between navbar and footer) ========== -->
 
@@ -84,7 +85,7 @@
   </section>
 
   <!-- FEATURED PRODUCTIONS SECTION -->
-  <div id="featured-productions-placeholder"></div>
+  <?php include "featured-productions.php"; ?>
 
   <!-- ABOUT STUDIO -->
   <section id="about" class="py-28 px-6 bg-gradient-to-br from-[#0a0a0a] to-[#1a1a1a]">
@@ -249,7 +250,7 @@
   </section>
 
   <!-- ========== FOOTER PLACEHOLDER (bottom) ========== -->
-  <div id="footer-placeholder"></div>
+  <?php include "footer.php"; ?>
 
   <!-- BACK TO TOP & THEME TOGGLE (unchanged) -->
   <button id="backToTop" class="fixed bottom-8 right-8 bg-[#d60000] w-12 h-12 rounded-full shadow-2xl hidden justify-center items-center z-40 hover:bg-white hover:text-black transition-all" aria-label="Back to top">
@@ -260,34 +261,7 @@
   </button> -->
 
   <!-- Script: Load navbar and footer components, then load main script.js -->
-  <script>
-    $.when(
-      $("#navbar-placeholder").load("navbar.html"),
-      $("#footer-placeholder").load("footer.html")
-    ).done(function() {
-      // Mark the "Home" link as active on index.html
-      $('.nav-link[data-page="home"]').addClass('active');
-      // Also for mobile menu
-      $('.mobile-link[href="index.html"]').addClass('active');
-
-      var script = document.createElement('script');
-      script.src = 'js/script.js';
-      document.body.appendChild(script);
-    });
-
-    $(document).ready(function() {
-      $("#featured-productions-placeholder").load("featured-productions.html", function() {
-        // Load CSS and JS dynamically
-        $('<link>').attr({
-          rel: 'stylesheet',
-          type: 'text/css',
-          href: 'featured-productions.css'
-        }).appendTo('head');
-        
-        $.getScript("featured-productions.js");
-      });
-    });
-
-  </script>
+  <script defer src="js/script.js"></script>
+<script defer src="js/featured-productions.js"></script>
 </body>
 </html>

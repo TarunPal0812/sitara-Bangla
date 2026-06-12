@@ -7,19 +7,19 @@
   <title>সিতারা বাংলা | Productions – Our Cinematic Universe</title>
 
   <!-- Preconnect -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="css/vendor/fonts.css">
+  
+  
 
   <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/vendor/fonts.css">
 
   <!-- Tailwind + Font Awesome -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script src="js/vendor/tailwindcss.js"></script>
+  <link rel="stylesheet" href="css/vendor/all.min.css">
 
   <!-- jQuery -->
-  <script src="https://code.jquery.com/jquery-3.7.0.min.js" integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g=" crossorigin="anonymous"></script>
+  <script src="js/vendor/jquery.min.js"></script>
 
   <!-- Global + Productions CSS -->
   <link rel="stylesheet" href="css/style.css">
@@ -39,7 +39,7 @@
   <div id="cursor-glow" class="hidden lg:block fixed w-[400px] h-[400px] rounded-full bg-[#d60000] opacity-10 blur-[100px] pointer-events-none z-[999] transition-transform duration-0 ease-out"></div>
 
   <!-- Navbar placeholder -->
-  <div id="navbar-placeholder"></div>
+  <?php include "navbar.php"; ?>
 
   <!-- ========== SECTION 1: CINEMATIC HERO ========== -->
   <section id="productions-hero" class="relative w-full h-screen overflow-hidden">
@@ -219,7 +219,7 @@
   </section>
 
   <!-- Footer placeholder -->
-  <div id="footer-placeholder"></div>
+  <?php include "footer.php"; ?>
 
   <!-- Back to Top & Theme Toggle -->
   <button id="backToTop" class="fixed bottom-8 right-8 bg-[#d60000] w-12 h-12 rounded-full shadow-2xl hidden justify-center items-center z-40 hover:bg-white hover:text-black transition-all"><i class="fas fa-arrow-up"></i></button>
@@ -231,8 +231,8 @@
         $("#navbar-placeholder").load("navbar.html"),
         $("#footer-placeholder").load("footer.html")
       ).done(function() {
-        $('.nav-link[href="productions.html"]').addClass('active');
-        $('.mobile-link[href="productions.html"]').addClass('active');
+        $('.nav-link[href="productions.php"]').addClass('active');
+        $('.mobile-link[href="productions.php"]').addClass('active');
         var globalScript = document.createElement('script');
         globalScript.src = 'js/script.js';
         globalScript.onload = function() {

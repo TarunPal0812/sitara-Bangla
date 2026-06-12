@@ -7,19 +7,19 @@
   <title>সিতারা বাংলা | About – Cinematic Storytelling Studio</title>
 
   <!-- Preconnect to Google Fonts & CDNs -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+  <link rel="stylesheet" href="css/vendor/fonts.css">
+  
+  
 
   <!-- Google Fonts: Cinematic Elegance -->
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/vendor/fonts.css">
 
   <!-- Tailwind CSS + Font Awesome 6 -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script src="js/vendor/tailwindcss.js"></script>
+  <link rel="stylesheet" href="css/vendor/all.min.css">
 
   <!-- jQuery -->
-  <script src="https://code.jquery.com/jquery-3.7.0.min.js" integrity="sha256-2Pmvv0kuTBOenSvLm6bvfBSSHrUJ+3A7x6P5Ebd07/g=" crossorigin="anonymous"></script>
+  <script src="js/vendor/jquery.min.js"></script>
 
   <!-- Global CSS + About specific CSS -->
   <link rel="stylesheet" href="css/style.css">
@@ -39,7 +39,7 @@
   <div id="cursor-glow" class="hidden lg:block fixed w-[400px] h-[400px] rounded-full bg-[#d60000] opacity-10 blur-[100px] pointer-events-none z-[999] transition-transform duration-0 ease-out"></div>
 
   <!-- Navbar placeholder (loaded dynamically) -->
-  <div id="navbar-placeholder"></div>
+  <?php include "navbar.php"; ?>
 
   <!-- ========== ABOUT PAGE HERO (Cinematic Fullscreen) ========== -->
   <section id="about-hero" class="relative w-full h-screen overflow-hidden">
@@ -219,32 +219,13 @@
   </section>
 
   <!-- Footer placeholder -->
-  <div id="footer-placeholder"></div>
+  <?php include "footer.php"; ?>
 
   <!-- BACK TO TOP & THEME TOGGLE (same as homepage) -->
   <button id="backToTop" class="fixed bottom-8 right-8 bg-[#d60000] w-12 h-12 rounded-full shadow-2xl hidden justify-center items-center z-40 hover:bg-white hover:text-black transition-all" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
   <button id="themeToggle" class="fixed bottom-8 left-8 bg-black/50 backdrop-blur w-10 h-10 rounded-full flex justify-center items-center z-40 border border-white/20 hover:bg-white/20 transition" aria-label="Toggle dark/light mode"><i class="fas fa-sun text-yellow-300"></i></button>
 
   <!-- Script to load components and about-specific scripts -->
-  <script>
-    $.when(
-    $("#navbar-placeholder").load("navbar.html"),
-    $("#footer-placeholder").load("footer.html")
-    ).done(function() {
-    // Mark the "About" link as active on about.html
-    $('.nav-link[data-page="about"]').addClass('active');
-    $('.mobile-link[href="about.html"]').addClass('active');
-
-    // Load global script then about script
-    var globalScript = document.createElement('script');
-    globalScript.src = 'js/script.js';
-    globalScript.onload = function() {
-        var aboutScript = document.createElement('script');
-        aboutScript.src = 'js/about.js';
-        document.body.appendChild(aboutScript);
-    };
-    document.body.appendChild(globalScript);
-    });
-  </script>
+  <script defer src="js/script.js"></script>
 </body>
 </html>

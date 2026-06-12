@@ -7,19 +7,19 @@
   <title>সিতারা বাংলা | OTT Content Hub</title>
 
   <!-- Preconnect & Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/vendor/fonts.css">
+  
+  <link rel="stylesheet" href="css/vendor/fonts.css">
 
   <!-- Tailwind + Font Awesome -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <script src="js/vendor/tailwindcss.js"></script>
+  <link rel="stylesheet" href="css/vendor/all.min.css">
 
   <!-- jQuery, Lenis, GSAP -->
-  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="js/vendor/jquery.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.9/dist/lenis.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script defer src="js/vendor/gsap.min.js"></script>
+  <script defer src="js/vendor/ScrollTrigger.min.js"></script>
 
   <!-- Custom CSS & JS -->
   <link rel="stylesheet" href="css/sitaraBangla.css">
@@ -42,7 +42,7 @@
   <div class="fixed inset-0 pointer-events-none z-[101] bg-gradient-to-tr from-black/30 via-transparent to-black/40"></div>
 
   <!-- Navbar Placeholder -->
-  <div id="navbar-placeholder"></div>
+  <?php include "navbar.php"; ?>
 
   <!-- ========== 1. FEATURED HERO SLIDER ========== -->
   <section class="hero-slider-section relative w-full h-[30vh] md:h-[40vh] lg:h-[50vh] overflow-hidden mt-20">
@@ -146,7 +146,7 @@
   </section>
 
   <!-- Footer Placeholder -->
-  <div id="footer-placeholder"></div>
+  <?php include "footer.php"; ?>
 
   <!-- Back to Top -->
   <button id="backToTop" class="fixed bottom-8 right-8 bg-[#d60000] w-12 h-12 rounded-full shadow-2xl hidden justify-center items-center z-40 hover:bg-white hover:text-black transition"><i class="fas fa-arrow-up"></i></button>
